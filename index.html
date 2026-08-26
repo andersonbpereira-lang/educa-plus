@@ -1,117 +1,271 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kids-Educa 🎮</title>
+
+    <title>Educa Plus 🎓</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- FUNDO ANIMADO -->
-    <div class="background">
-        <span>⭐</span>
-        <span>📚</span>
-        <span>🔢</span>
-        <span>✏️</span>
-        <span>🌟</span>
-        <span>🧩</span>
-        <span>🎨</span>
-        <span>🚀</span>
-    </div>
+    <!-- =========================
+         FUNDO ANIMADO
+    ========================== -->
 
-    <!-- LOGIN -->
+    <div id="animatedBackground"></div>
+
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
     <section id="loginScreen" class="screen active">
 
         <div class="login-card">
 
-            <div class="logo">
-                <div class="logo-icon">🎓</div>
-                <h1>Kids<span>-Educa</span></h1>
-                <p>Aprender pode ser uma aventura! 🚀</p>
+            <div class="logo-animation">
+                🎓
             </div>
 
-            <div class="input-group">
-                <label>👤 Nome do jogador</label>
-                <input id="playerName" type="text" placeholder="Digite seu nome">
+            <h1>
+                Educa<span>+</span>
+            </h1>
+
+            <p class="subtitle">
+                Aprender brincando é muito mais divertido! 🚀
+            </p>
+
+            <div class="input-box">
+
+                <label>👤 Seu nome</label>
+
+                <input
+                    id="playerName"
+                    type="text"
+                    placeholder="Digite seu nome"
+                    maxlength="20"
+                >
+
             </div>
 
-            <button id="loginButton" class="main-button">
-                🚀 ENTRAR NO JOGO
+            <button
+                id="loginButton"
+                class="primary-button"
+            >
+                🚀 ENTRAR
             </button>
 
-            <p class="login-tip">Prepare-se para aprender brincando! ⭐</p>
+            <p class="small-text">
+                Prepare-se para sua aventura! ⭐
+            </p>
 
         </div>
 
     </section>
 
 
-    <!-- HUB -->
+    <!-- =========================
+         HUB PRINCIPAL
+    ========================== -->
+
     <section id="hubScreen" class="screen">
 
-        <header class="top-bar">
+        <header class="topbar">
 
             <div>
-                <h2>Olá, <span id="displayName">Jogador</span>! 👋</h2>
-                <p>Vamos aprender?</p>
+
+                <h2>
+                    Olá, <span id="playerDisplay">Jogador</span>! 👋
+                </h2>
+
+                <p>
+                    Escolha uma matéria para começar.
+                </p>
+
             </div>
 
-            <div class="player-stats">
-                <div>⭐ <span id="stars">0</span></div>
-                <div>🏆 Nível <span id="level">1</span></div>
+            <div class="stats">
+
+                <div class="stat">
+                    ⭐ <span id="stars">0</span>
+                </div>
+
+                <div class="stat">
+                    🏆 Nível <span id="playerLevel">1</span>
+                </div>
+
             </div>
 
         </header>
 
 
-        <!-- PROGRESSO -->
-        <div class="progress-card">
+        <!-- =========================
+             PROGRESSO
+        ========================== -->
 
-            <div class="progress-info">
-                <strong>Progresso do nível</strong>
-                <span id="progressText">0 / 100 XP</span>
+        <div class="xp-card">
+
+            <div class="xp-header">
+
+                <strong>
+                    Progresso
+                </strong>
+
+                <span id="xpText">
+                    0 / 100 XP
+                </span>
+
             </div>
 
-            <div class="progress-bar">
-                <div id="progressFill"></div>
+            <div class="xp-bar">
+
+                <div id="xpFill"></div>
+
             </div>
 
         </div>
 
 
-        <!-- FASES -->
-        <h2 class="section-title">🎮 Escolha uma fase</h2>
+        <h2 class="section-title">
+            📚 Matérias
+        </h2>
 
-        <div id="levelsContainer" class="levels">
 
-            <button class="level-card unlocked" data-level="1">
-                <div class="level-number">1</div>
-                <h3>🔢 Números</h3>
-                <p>Aprenda matemática</p>
-                <span class="status">▶ Jogar</span>
+        <!-- =========================
+             MATÉRIAS
+        ========================== -->
+
+        <div class="subjects">
+
+            <button
+                class="subject-card"
+                data-subject="matematica"
+            >
+
+                <span>📐</span>
+
+                <strong>Matemática</strong>
+
+                <small>
+                    Números e desafios
+                </small>
+
             </button>
 
-            <button class="level-card locked" data-level="2">
-                <div class="level-number">2</div>
-                <h3>🔤 Letras</h3>
-                <p>Aprenda o alfabeto</p>
-                <span class="status">🔒 Bloqueado</span>
+
+            <button
+                class="subject-card"
+                data-subject="portugues"
+            >
+
+                <span>📖</span>
+
+                <strong>Português</strong>
+
+                <small>
+                    Letras e palavras
+                </small>
+
             </button>
 
-            <button class="level-card locked" data-level="3">
-                <div class="level-number">3</div>
-                <h3>🧠 Memória</h3>
-                <p>Teste sua memória</p>
-                <span class="status">🔒 Bloqueado</span>
+
+            <button
+                class="subject-card"
+                data-subject="ciencias"
+            >
+
+                <span>🔬</span>
+
+                <strong>Ciências</strong>
+
+                <small>
+                    Descubra o mundo
+                </small>
+
             </button>
 
-            <button class="level-card locked" data-level="4">
-                <div class="level-number">4</div>
-                <h3>🌎 Conhecimento</h3>
-                <p>Descubra o mundo</p>
-                <span class="status">🔒 Bloqueado</span>
+
+            <button
+                class="subject-card"
+                data-subject="historia"
+            >
+
+                <span>🏛️</span>
+
+                <strong>História</strong>
+
+                <small>
+                    Viaje pelo tempo
+                </small>
+
+            </button>
+
+
+            <button
+                class="subject-card"
+                data-subject="geografia"
+            >
+
+                <span>🌎</span>
+
+                <strong>Geografia</strong>
+
+                <small>
+                    Explore o planeta
+                </small>
+
+            </button>
+
+
+            <button
+                class="subject-card"
+                data-subject="ingles"
+            >
+
+                <span>🇺🇸</span>
+
+                <strong>Inglês</strong>
+
+                <small>
+                    Learn English
+                </small>
+
+            </button>
+
+
+            <button
+                class="subject-card"
+                data-subject="informatica"
+            >
+
+                <span>💻</span>
+
+                <strong>Informática</strong>
+
+                <small>
+                    Mundo da tecnologia
+                </small>
+
+            </button>
+
+
+            <button
+                class="subject-card"
+                data-subject="artes"
+            >
+
+                <span>🎨</span>
+
+                <strong>Artes</strong>
+
+                <small>
+                    Crie e imagine
+                </small>
+
             </button>
 
         </div>
@@ -119,16 +273,62 @@
     </section>
 
 
-    <!-- JOGO -->
-    <section id="gameScreen" class="screen">
+    <!-- =========================
+         MAPA DE NÍVEIS
+    ========================== -->
 
-        <div class="game-header">
+    <section id="levelsScreen" class="screen">
 
-            <button id="backButton" class="back-button">⬅ Voltar</button>
+        <div class="page-header">
+
+            <button
+                id="backToHub"
+                class="back-button"
+            >
+                ⬅ Voltar
+            </button>
 
             <div>
-                <strong id="gameTitle">Fase 1</strong>
+
+                <h2 id="subjectTitle">
+                    Matemática
+                </h2>
+
+                <p>
+                    Escolha um nível
+                </p>
+
             </div>
+
+        </div>
+
+
+        <div
+            id="levelsContainer"
+            class="levels-container"
+        ></div>
+
+    </section>
+
+
+    <!-- =========================
+         JOGO
+    ========================== -->
+
+    <section id="gameScreen" class="screen">
+
+        <div class="game-topbar">
+
+            <button
+                id="backToLevels"
+                class="back-button"
+            >
+                ⬅ Sair
+            </button>
+
+            <strong id="gameSubject">
+                Matemática
+            </strong>
 
             <div>
                 ⭐ <span id="gameStars">0</span>
@@ -137,18 +337,30 @@
         </div>
 
 
-        <div class="game-box">
+        <div class="game-card">
 
-            <div class="question-number">
-                Pergunta <span id="questionNumber">1</span>/5
+            <div class="question-info">
+
+                Pergunta
+                <span id="questionNumber">1</span>
+                de
+                <span id="totalQuestions">5</span>
+
             </div>
 
-            <h1 id="question">Quanto é 2 + 2?</h1>
+            <h1 id="question">
+                Pergunta
+            </h1>
 
-            <div id="answers" class="answers"></div>
+            <div
+                id="answers"
+                class="answers"
+            ></div>
 
-            <div class="game-progress">
-                <div id="questionProgress"></div>
+            <div class="question-bar">
+
+                <div id="questionFill"></div>
+
             </div>
 
         </div>
@@ -156,23 +368,37 @@
     </section>
 
 
-    <!-- MODAL DE FASE CONCLUÍDA -->
-    <div id="completeModal" class="modal">
+    <!-- =========================
+         FASE CONCLUÍDA
+    ========================== -->
+
+    <div
+        id="completeModal"
+        class="modal"
+    >
 
         <div class="modal-card">
 
-            <div class="celebration">🎉</div>
-
-            <h1>FASE CONCLUÍDA!</h1>
-
-            <p>Você mandou muito bem! ⭐</p>
-
-            <div class="reward">
-                <span>⭐</span>
-                <strong>+20 XP</strong>
+            <div class="big-icon">
+                🎉
             </div>
 
-            <button id="continueButton" class="main-button">
+            <h1>
+                FASE CONCLUÍDA!
+            </h1>
+
+            <p>
+                Você foi muito bem!
+            </p>
+
+            <div class="reward">
+                ⭐ +20 XP
+            </div>
+
+            <button
+                id="completeButton"
+                class="primary-button"
+            >
                 🚀 CONTINUAR
             </button>
 
@@ -181,24 +407,44 @@
     </div>
 
 
-    <!-- MODAL DE LEVEL UP -->
-    <div id="levelUpModal" class="modal">
+    <!-- =========================
+         LEVEL UP
+    ========================== -->
+
+    <div
+        id="levelUpModal"
+        class="modal"
+    >
 
         <div class="modal-card level-up">
 
-            <div class="level-up-icon">🏆</div>
-
-            <h1>LEVEL UP!</h1>
-
-            <p>Você alcançou o</p>
-
-            <div class="new-level">
-                NÍVEL <span id="newLevel">2</span>
+            <div class="big-icon">
+                🏆
             </div>
 
-            <p>🎉 Nova fase desbloqueada! 🎉</p>
+            <h1>
+                LEVEL UP!
+            </h1>
 
-            <button id="levelContinueButton" class="main-button">
+            <p>
+                Parabéns!
+            </p>
+
+            <strong
+                id="newLevel"
+                class="new-level"
+            >
+                NÍVEL 2
+            </strong>
+
+            <p>
+                🔓 Um novo nível foi desbloqueado!
+            </p>
+
+            <button
+                id="levelUpButton"
+                class="primary-button"
+            >
                 ⭐ CONTINUAR
             </button>
 
@@ -208,9 +454,12 @@
 
 
     <!-- CONFETES -->
-    <div id="confettiContainer"></div>
+
+    <div id="confetti"></div>
+
 
     <script src="game.js"></script>
 
 </body>
+
 </html>
