@@ -1,0 +1,624 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #6c63ff, #48c6ef);
+    color: #222;
+}
+
+
+/* =========================
+   FUNDO ANIMADO
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.background span {
+    position: absolute;
+    font-size: 35px;
+    opacity: .7;
+    animation: floating 12s linear infinite;
+}
+
+.background span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.background span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.background span:nth-child(3) {
+    left: 40%;
+    animation-delay: 4s;
+}
+
+.background span:nth-child(4) {
+    left: 55%;
+    animation-delay: 1s;
+}
+
+.background span:nth-child(5) {
+    left: 70%;
+    animation-delay: 5s;
+}
+
+.background span:nth-child(6) {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+.background span:nth-child(7) {
+    left: 90%;
+    animation-delay: 6s;
+}
+
+.background span:nth-child(8) {
+    left: 15%;
+    animation-delay: 7s;
+}
+
+@keyframes floating {
+
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(-120px) rotate(360deg);
+    }
+}
+
+
+/* =========================
+   TELAS
+========================= */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.screen.active {
+    display: block;
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+#loginScreen {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#loginScreen.active {
+    display: flex;
+}
+
+.login-card {
+    width: min(430px, 95%);
+    padding: 40px;
+    background: rgba(255,255,255,.95);
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    animation: loginAppear .8s ease;
+}
+
+@keyframes loginAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.logo-icon {
+    font-size: 70px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.logo h1 {
+    font-size: 42px;
+    margin-top: 10px;
+}
+
+.logo h1 span {
+    color: #6c63ff;
+}
+
+.logo p {
+    margin: 10px 0 30px;
+    color: #666;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 15px;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #6c63ff;
+}
+
+.main-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#6c63ff,#48c6ef);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+.login-tip {
+    margin-top: 20px;
+    color: #777;
+}
+
+
+/* =========================
+   HUB
+========================= */
+
+#hubScreen {
+    padding: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.top-bar h2 {
+    margin-bottom: 5px;
+}
+
+.player-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.player-stats div {
+    background: #f1f1ff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+
+/* PROGRESSO */
+
+.progress-card {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 18px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ffd93d,#6c63ff);
+    border-radius: 20px;
+    transition: width .8s ease;
+}
+
+
+/* FASES */
+
+.section-title {
+    margin: 30px 0 20px;
+    color: white;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.level-card {
+    border: none;
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    transition: .25s;
+}
+
+.level-card:hover:not(.locked) {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.level-card.locked {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.level-number {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #6c63ff;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.level-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.level-card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.status {
+    font-weight: bold;
+    color: #6c63ff;
+}
+
+
+/* =========================
+   JOGO
+========================= */
+
+#gameScreen {
+    padding: 20px;
+}
+
+.game-header {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: 18px;
+}
+
+.back-button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.game-box {
+    max-width: 850px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 30px;
+    padding: 45px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    animation: gameAppear .5s ease;
+}
+
+@keyframes gameAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.question-number {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+#question {
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.answer {
+    padding: 18px;
+    border: 3px solid #eee;
+    background: #fafafa;
+    border-radius: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover {
+    transform: scale(1.03);
+    border-color: #6c63ff;
+}
+
+.answer.correct {
+    background: #c8f7d2;
+    border-color: #35b85a;
+    animation: correct .5s;
+}
+
+.answer.wrong {
+    background: #ffd1d1;
+    border-color: #e74c3c;
+}
+
+@keyframes correct {
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.game-progress {
+    height: 10px;
+    background: #ddd;
+    border-radius: 20px;
+    margin-top: 35px;
+    overflow: hidden;
+}
+
+#questionProgress {
+    width: 20%;
+    height: 100%;
+    background: #6c63ff;
+    transition: width .4s;
+}
+
+
+/* =========================
+   MODAIS
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.65);
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-card {
+    background: white;
+    width: min(450px,95%);
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    animation: modalIn .5s ease;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+}
+
+@keyframes modalIn {
+
+    from {
+        opacity: 0;
+        transform: scale(.5) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.celebration {
+    font-size: 80px;
+    animation: celebration 1s infinite alternate;
+}
+
+@keyframes celebration {
+
+    from {
+        transform: rotate(-10deg) scale(1);
+    }
+
+    to {
+        transform: rotate(10deg) scale(1.15);
+    }
+}
+
+.modal-card h1 {
+    margin: 15px 0;
+    color: #6c63ff;
+}
+
+.reward {
+    margin: 25px 0;
+    padding: 15px;
+    background: #fff4bd;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.level-up-icon {
+    font-size: 90px;
+    animation: trophy 1s infinite alternate;
+}
+
+@keyframes trophy {
+
+    from {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    to {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+.new-level {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #6c63ff;
+}
+
+
+/* =========================
+   CONFETES
+========================= */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 25px;
+    z-index: 200;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:700px) {
+
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .player-stats {
+        flex-direction: row;
+    }
+
+    .game-box {
+        padding: 25px;
+        margin-top: 30px;
+    }
+
+    #question {
+        font-size: 28px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 30px 20px;
+    }
+
+    .logo h1 {
+        font-size: 34px;
+    }
+}

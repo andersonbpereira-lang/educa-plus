@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids-Educa 🎮</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FUNDO ANIMADO -->
+    <div class="background">
+        <span>⭐</span>
+        <span>📚</span>
+        <span>🔢</span>
+        <span>✏️</span>
+        <span>🌟</span>
+        <span>🧩</span>
+        <span>🎨</span>
+        <span>🚀</span>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="loginScreen" class="screen active">
+
+        <div class="login-card">
+
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>Kids<span>-Educa</span></h1>
+                <p>Aprender pode ser uma aventura! 🚀</p>
+            </div>
+
+            <div class="input-group">
+                <label>👤 Nome do jogador</label>
+                <input id="playerName" type="text" placeholder="Digite seu nome">
+            </div>
+
+            <button id="loginButton" class="main-button">
+                🚀 ENTRAR NO JOGO
+            </button>
+
+            <p class="login-tip">Prepare-se para aprender brincando! ⭐</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HUB -->
+    <section id="hubScreen" class="screen">
+
+        <header class="top-bar">
+
+            <div>
+                <h2>Olá, <span id="displayName">Jogador</span>! 👋</h2>
+                <p>Vamos aprender?</p>
+            </div>
+
+            <div class="player-stats">
+                <div>⭐ <span id="stars">0</span></div>
+                <div>🏆 Nível <span id="level">1</span></div>
+            </div>
+
+        </header>
+
+
+        <!-- PROGRESSO -->
+        <div class="progress-card">
+
+            <div class="progress-info">
+                <strong>Progresso do nível</strong>
+                <span id="progressText">0 / 100 XP</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+        </div>
+
+
+        <!-- FASES -->
+        <h2 class="section-title">🎮 Escolha uma fase</h2>
+
+        <div id="levelsContainer" class="levels">
+
+            <button class="level-card unlocked" data-level="1">
+                <div class="level-number">1</div>
+                <h3>🔢 Números</h3>
+                <p>Aprenda matemática</p>
+                <span class="status">▶ Jogar</span>
+            </button>
+
+            <button class="level-card locked" data-level="2">
+                <div class="level-number">2</div>
+                <h3>🔤 Letras</h3>
+                <p>Aprenda o alfabeto</p>
+                <span class="status">🔒 Bloqueado</span>
+            </button>
+
+            <button class="level-card locked" data-level="3">
+                <div class="level-number">3</div>
+                <h3>🧠 Memória</h3>
+                <p>Teste sua memória</p>
+                <span class="status">🔒 Bloqueado</span>
+            </button>
+
+            <button class="level-card locked" data-level="4">
+                <div class="level-number">4</div>
+                <h3>🌎 Conhecimento</h3>
+                <p>Descubra o mundo</p>
+                <span class="status">🔒 Bloqueado</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOGO -->
+    <section id="gameScreen" class="screen">
+
+        <div class="game-header">
+
+            <button id="backButton" class="back-button">⬅ Voltar</button>
+
+            <div>
+                <strong id="gameTitle">Fase 1</strong>
+            </div>
+
+            <div>
+                ⭐ <span id="gameStars">0</span>
+            </div>
+
+        </div>
+
+
+        <div class="game-box">
+
+            <div class="question-number">
+                Pergunta <span id="questionNumber">1</span>/5
+            </div>
+
+            <h1 id="question">Quanto é 2 + 2?</h1>
+
+            <div id="answers" class="answers"></div>
+
+            <div class="game-progress">
+                <div id="questionProgress"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODAL DE FASE CONCLUÍDA -->
+    <div id="completeModal" class="modal">
+
+        <div class="modal-card">
+
+            <div class="celebration">🎉</div>
+
+            <h1>FASE CONCLUÍDA!</h1>
+
+            <p>Você mandou muito bem! ⭐</p>
+
+            <div class="reward">
+                <span>⭐</span>
+                <strong>+20 XP</strong>
+            </div>
+
+            <button id="continueButton" class="main-button">
+                🚀 CONTINUAR
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL DE LEVEL UP -->
+    <div id="levelUpModal" class="modal">
+
+        <div class="modal-card level-up">
+
+            <div class="level-up-icon">🏆</div>
+
+            <h1>LEVEL UP!</h1>
+
+            <p>Você alcançou o</p>
+
+            <div class="new-level">
+                NÍVEL <span id="newLevel">2</span>
+            </div>
+
+            <p>🎉 Nova fase desbloqueada! 🎉</p>
+
+            <button id="levelContinueButton" class="main-button">
+                ⭐ CONTINUAR
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONFETES -->
+    <div id="confettiContainer"></div>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
